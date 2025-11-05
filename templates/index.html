@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pode Votar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='avatar.png') }}">
+</head>
+<body>
+    <h1>Verificador de Idade para Votar</h1>
+
+    <form action="/verificar" method="post">
+        <label for="idade">Quantos anos você tem?</label>
+        <input type="number" name="idade" id="idade" required min="0" max="150">
+        <button type="submit">Verificar</button>
+        <button type="submit" formaction="/" formmethod="get">Voltar</button>
+    </form>
+
+
+{% if resultado_final %}
+<div class="resultado">
+    <p>{{ resultado_final }}</p>
+</div>
+{% endif %}
+</body>
+</html>
